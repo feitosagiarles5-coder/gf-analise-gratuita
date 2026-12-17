@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Análise gratuita do seu Perfil no Google · GF Presença Online</title>
+  <meta name="description" content="Receba uma análise gratuita do seu Perfil no Google, com nota de 0 a 100 e o que melhorar, direto no seu WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1d3a">
+  <meta property="og:title" content="Análise gratuita do seu Perfil no Google">
+  <meta property="og:description" content="Nota de 0 a 100, pontos de melhoria e comparativo com concorrentes, em PDF. Grátis.">
+  <link rel="icon" href="static/icone.png">
+  <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+  <header class="topo">
+    <img src="static/logo-gf.png" alt="GF Presença Online" class="logo">
+  </header>
+
+  <main class="conteudo">
+    <section class="hero">
+      <p class="selo">Grátis · Direto no seu WhatsApp</p>
+      <h1>Como está o seu Perfil no Google?</h1>
+      <p class="sub">Receba uma <strong>nota de 0 a 100</strong> do seu perfil, o que está faltando e como você está em relação aos concorrentes da sua cidade. Tudo em PDF, no seu WhatsApp.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Peça a sua análise</h2>
+      <form id="form" novalidate>
+        <label for="empresa">Nome da empresa (como aparece no Google)</label>
+        <input id="empresa" type="text" autocomplete="organization" placeholder="Ex.: Ótica Visão" required maxlength="120">
+
+        <label for="cidade">Cidade</label>
+        <input id="cidade" type="text" autocomplete="address-level2" placeholder="Ex.: Picos - PI" required maxlength="80">
+
+        <label for="nome">Seu nome</label>
+        <input id="nome" type="text" autocomplete="name" required maxlength="80">
+
+        <label for="link">Link do seu perfil no Google <span style="font-weight:400;color:var(--cinza)">(opcional)</span></label>
+        <input id="link" type="text" inputmode="url" placeholder="Cole aqui, se tiver" maxlength="300">
+
+        <button type="submit" class="botao secundario">Quero minha análise gratuita</button>
+        <p class="dica">Ao tocar no botão, abre o WhatsApp da GF Presença Online com a sua mensagem pronta: é só enviar. A análise chega em PDF em até 24 horas.</p>
+      </form>
+      <p class="erro" id="erro" role="alert" hidden></p>
+    </section>
+
+    <section class="confianca">
+      <p>A análise usa só as informações públicas do seu perfil no Google. Não precisamos de senha nem de acesso à sua conta.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>GF Presença Online · Marketing para empresas locais</p>
+    <p><a href="privacidade.html">Política de privacidade</a></p>
+  </footer>
+
+  <script>
+    'use strict';
+    var WHATS_GF = '5589999853259';
+    var params = new URLSearchParams(location.search);
+    var ig = (params.get('ig') || '').replace(/^@/, '').slice(0, 60);
+    document.getElementById('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var empresa = v('empresa'), cidade = v('cidade'), nome = v('nome'), link = v('link');
+      var erro = document.getElementById('erro');
+      var falta = !empresa ? 'Digite o nome da empresa.' : !cidade ? 'Digite a cidade.' : !nome ? 'Digite o seu nome.' : '';
+      if (falta) { erro.textContent = falta; erro.hidden = false; return; }
+      erro.hidden = true;
+      var linhas = [
+        'Olá! Quero a análise gratuita do meu Perfil no Google.',
+        '',
+        'Empresa: ' + empresa,
+        'Cidade: ' + cidade,
+        'Meu nome: ' + nome,
+      ];
+      if (link) linhas.push('Link do perfil: ' + link);
+      if (ig) linhas.push('Instagram: @' + ig);
+      location.href = 'https://wa.me/' + WHATS_GF + '?text=' + encodeURIComponent(linhas.join('\n'));
+    });
+  </script>
+</body>
+</html>
