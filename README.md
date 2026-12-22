@@ -1,3 +1,3 @@
-# Análise gratuita (página provisória)
+# Análise gratuita (página de entrada)
 
-Página provisória da GF Presença Online enquanto o servidor da análise com PDF na hora está fora do ar. O formulário abre o WhatsApp oficial da GF com a mensagem pronta. Não guarda dados.
+Leva a pessoa para https://analise.gfpresencaonline.com, que gera a análise em PDF na hora. Se aquele site não responder em 3 segundos, mostra um formulário que abre o WhatsApp oficial da GF Presença Online com a mensagem pronta. Esta página não guarda dados.

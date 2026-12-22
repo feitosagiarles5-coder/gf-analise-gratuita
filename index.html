@@ -11,6 +11,29 @@
   <meta property="og:description" content="Nota de 0 a 100, pontos de melhoria e comparativo com concorrentes, em PDF. Grátis.">
   <link rel="icon" href="static/icone.png">
   <link rel="stylesheet" href="static/app.css">
+  <style>.abrindo main, .abrindo .rodape { visibility: hidden; }</style>
+  <script>
+    'use strict';
+    // Se o site que gera o PDF na hora estiver no ar, leva a pessoa para ele (com os mesmos parâmetros do link).
+    // Se não responder em 3 segundos, mostra o formulário abaixo, que leva ao WhatsApp da GF.
+    (function () {
+      var SITE = 'https://analise.gfpresencaonline.com';
+      var raiz = document.documentElement;
+      var mostrar = function () { raiz.classList.remove('abrindo'); };
+      if (!window.fetch) return;
+      raiz.classList.add('abrindo');
+      var prazo = setTimeout(mostrar, 3000);
+      fetch(SITE + '/saude', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || d.ok !== true) throw new Error('fora do ar');
+          if (!raiz.classList.contains('abrindo')) return; // já está preenchendo o formulário
+          clearTimeout(prazo);
+          location.replace(SITE + '/' + location.search);
+        })
+        .catch(function () { clearTimeout(prazo); mostrar(); });
+    })();
+  </script>
 </head>
 <body>
   <header class="topo">
